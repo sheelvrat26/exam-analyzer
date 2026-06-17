@@ -1,0 +1,31 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Local config
+.env
+.env.local
+
+# User data (uploaded papers + generated outputs)
+inputs/*
+!inputs/.gitkeep
+!inputs/sample_marks.csv
+outputs/*
+!outputs/.gitkeep
+jobs/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

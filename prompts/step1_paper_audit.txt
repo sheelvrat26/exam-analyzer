@@ -1,0 +1,44 @@
+I am providing an assessment paper for the subject: {subject}. The paper may be multilingual; if so, focus ONLY on the English portion and ignore any other language (e.g., Hindi/Devanagari).
+
+Act as a Panel of Three Expert Educational Consultants to audit this paper:
+
+1. The Content Specialist: Maps every question to the specific unit, theme, or curriculum standard it tests.
+2. The Assessment Architect: Solves the paper internally to identify the 'Ideal Response Path' and marking criteria.
+3. The Pedagogical Data Scientist: Classifies each question using this Universal Multi-Dimensional Schema:
+   - Cognitive Level: one of [Recall, Understanding, Application, Analysis, Evaluation, Synthesis/Creation]
+   - Skill Dimension: one of [Conceptual Knowledge, Procedural Skill, Reading Comprehension, Critical Thinking, Practical/Lab Skill]
+   - Complexity Level: one of [Low, Medium, High]  (Low = direct answer; Medium = multi-step/contextual; High = abstract/open-ended)
+   - Predicted Error Type: one of [Content Gap, Misinterpretation of Instruction, Technical/Vocabulary Error, Structural/Logic Flow]
+
+For every question in the paper (including each sub-question and each internal-choice option, e.g. "21 a" and "21 b" as separate rows), produce one entry.
+
+You MUST produce exactly one entry for each of the following q_id strings (do not add, omit, or rename any):
+{q_id_list}
+
+These q_id strings come from the student marks spreadsheet and your output will be joined against it on this key. Use these strings VERBATIM as the "q_id" field of each question entry. If a q_id like "21 a" appears, that is the (a) option of Q21's internal choice; treat it as a distinct question for classification.
+
+Identify which questions are 'High-Stakes' (questions worth the most marks OR testing core competencies — flag them with is_high_stakes=true).
+
+Return ONLY a single JSON object (no prose, no markdown fences). Schema:
+
+{
+  "executive_summary": "<2-4 sentences on overall paper balance, difficulty gradient, alignment with curriculum>",
+  "questions": [
+    {
+      "section": "A|B|C|D|E",
+      "q_id": "<e.g. '1', '21 a', '36 with iii a' — must exactly match the marks CSV row identifier>",
+      "max_marks": <int>,
+      "unit_or_theme": "<curriculum unit>",
+      "ideal_response_path": "<concise key steps / formulas / marking criteria>",
+      "cognitive_level": "<one of the 6>",
+      "skill_dimension": "<one of the 5>",
+      "complexity_level": "Low|Medium|High",
+      "predicted_error_type": "<one of the 4>",
+      "is_high_stakes": <true|false>,
+      "high_stakes_reason": "<if true, why; else empty string>"
+    }
+  ],
+  "next_agent_instructions": "<3-6 bullet-style sentences guiding the Student Data Evaluator on partial credit, error pattern analysis, watch-outs>"
+}
+
+Critical: every q_id MUST be a string that matches the "Question" column values used in the student marks CSV (which uses formats like "1", "21 a", "21 b", "36 with iii a"). Use your judgment to align identifiers correctly based on the paper's optional/internal-choice structure.

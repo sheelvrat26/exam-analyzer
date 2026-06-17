@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Paper Analyzer</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo-dot"></span>
+    <h1>Paper Analyzer</h1>
+  </div>
+  <div class="topbar-meta" id="job-meta">No job yet</div>
+</header>
+
+<main>
+  <!-- STEP 0 — Upload -->
+  <section class="card" id="card-upload">
+    <div class="card-head">
+      <span class="step-pill">Step 0</span>
+      <h2>Upload inputs</h2>
+    </div>
+    <p class="muted">Drop the question paper PDF and the student marks CSV, then name the subject.</p>
+    <form id="upload-form" class="grid-2">
+      <label class="field">
+        <span>Question paper (PDF)</span>
+        <input type="file" name="pdf" accept="application/pdf" required />
+      </label>
+      <label class="field">
+        <span>Student marks (CSV)</span>
+        <input type="file" name="marks_csv" accept=".csv,text/csv" required />
+      </label>
+      <label class="field span-2">
+        <span>Subject</span>
+        <input type="text" name="subject" placeholder="e.g. CBSE Class X Maths Basic" required />
+      </label>
+      <label class="field check span-2">
+        <input type="checkbox" id="stub-toggle" />
+        <span>Stub mode (skip LLM — for testing without LM Studio running)</span>
+      </label>
+      <label class="field check span-2">
+        <input type="checkbox" id="pdf-native-toggle" />
+        <span>Send PDF natively (use only if your local model accepts raw PDF input)</span>
+      </label>
+      <div class="span-2 row-end">
+        <button type="submit" class="btn-primary">Create job</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- STEP 1 — Paper audit -->
+  <section class="card disabled" id="card-step1">
+    <div class="card-head">
+      <span class="step-pill">Step 1</span>
+      <h2>Audit the paper</h2>
+      <button class="btn-primary" id="run-step1" disabled>Run audit</button>
+    </div>
+    <p class="muted">The Panel-of-3 prompt classifies every question on cognitive level, skill dimension, complexity, and predicted error type.</p>
+    <pre class="log" id="log-step1"></pre>
+    <div id="result-step1" class="result hidden">
+      <div class="result-summary" id="summary-step1"></div>
+      <div class="table-wrap"><table id="table-master"></table></div>
+      <div class="downloads" id="dl-step1"></div>
+    </div>
+  </section>
+
+  <!-- STEP 2 — Student diagnostics -->
+  <section class="card disabled" id="card-step2">
+    <div class="card-head">
+      <span class="step-pill">Step 2</span>
+      <h2>Per-student diagnostics</h2>
+      <button class="btn-primary" id="run-step2" disabled>Run diagnostics</button>
+    </div>
+    <p class="muted">For each student: where they're strong, where they're weak, one Quick Win and one Deep Growth recommendation.</p>
+    <pre class="log" id="log-step2"></pre>
+    <div id="result-step2" class="result hidden">
+      <div class="result-summary" id="summary-step2"></div>
+      <div class="table-wrap"><table id="table-students"></table></div>
+      <div id="student-detail" class="student-detail hidden"></div>
+      <div class="downloads" id="dl-step2"></div>
+    </div>
+  </section>
+
+  <!-- STEP 3 — Teacher focus -->
+  <section class="card disabled" id="card-step3">
+    <div class="card-head">
+      <span class="step-pill">Step 3</span>
+      <h2>Teacher focus report</h2>
+      <button class="btn-primary" id="run-step3" disabled>Generate report</button>
+    </div>
+    <p class="muted">Class-level patterns and a concrete teaching action plan for the next two weeks.</p>
+    <pre class="log" id="log-step3"></pre>
+    <div id="result-step3" class="result hidden">
+      <div class="result-summary" id="summary-step3"></div>
+      <div id="weak-topics"></div>
+      <div id="action-plan"></div>
+      <div class="downloads" id="dl-step3"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer muted">
+  Runs entirely on your machine. LLM calls go to LM Studio at <code id="lmstudio-url">localhost:1234</code>.
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
